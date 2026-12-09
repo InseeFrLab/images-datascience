@@ -277,8 +277,12 @@ if command -v git &>/dev/null; then
     git config --global pull.rebase false
 
     # Give user ownership
+    # NOTE: The clones run as root in some images (RStudio): on success git stores the
+    # credentials again, credential-store rewrites .git-credentials, which then belongs to
+    # root and can't be read by the user anymore.
     [ -d ${HOME}/.cache/git ] && chown -R ${USERNAME}:${GROUPNAME} ${HOME}/.cache/git
     [ -f ${HOME}/.gitconfig ] && chown -R ${USERNAME}:${GROUPNAME} ${HOME}/.gitconfig
+    [ -f ${HOME}/.git-credentials ] && chown ${USERNAME}:${GROUPNAME} ${HOME}/.git-credentials
 
 fi
 
