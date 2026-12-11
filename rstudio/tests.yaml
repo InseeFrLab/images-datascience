@@ -1,6 +1,6 @@
 schemaVersion: "2.0.0"
 metadataTest:
-  user: "root"
+  user: 1000
   workdir: "/home/onyxia/work"
   exposedPorts: ["8787"]
 fileExistenceTests:
