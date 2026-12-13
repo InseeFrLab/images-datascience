@@ -7,4 +7,9 @@ set -e
     zlib1g-dev \
     libglpk40 \
     libpq-dev \
-    libzmq3-dev
+    libzmq3-dev \
+    pkg-config \
+    libfreetype-dev \
+    libpng-dev \
+    libtiff-dev \
+    libwebp-dev
