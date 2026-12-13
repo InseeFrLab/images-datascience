@@ -2,7 +2,7 @@
 set -e
 
 # renovate: datasource=github-releases depName=kubernetes/kubernetes
-KUBECTL_VERSION="1.37.3"
+KUBECTL_VERSION="1.37.4"
 
 # Download the official binary
 KUBECTL_URL="https://dl.k8s.io/release/v${KUBECTL_VERSION}/bin/linux/amd64/kubectl"
