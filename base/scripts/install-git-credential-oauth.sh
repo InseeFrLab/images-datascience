@@ -2,7 +2,7 @@
 set -e
 
 # renovate: datasource=github-releases depName=hickford/git-credential-oauth
-GIT_CREDENTIAL_OAUTH_VERSION="0.18.0"
+GIT_CREDENTIAL_OAUTH_VERSION="0.18.2"
 
 # Download the official archive and verify its checksum
 GIT_CREDENTIAL_OAUTH_URL="https://github.com/hickford/git-credential-oauth/releases/download/v${GIT_CREDENTIAL_OAUTH_VERSION}/git-credential-oauth_${GIT_CREDENTIAL_OAUTH_VERSION}_linux_amd64.tar.gz"
