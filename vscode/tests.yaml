@@ -40,6 +40,9 @@ commandTests:
   - name: "code-server runs"
     command: "code-server"
     args: ["--version"]
+  - name: "air runs (images with R only)"
+    command: "bash"
+    args: ["-c", "if command -v R; then air --version; fi"]
   - name: "Workspace is empty (no leftover install files)"
     command: "ls"
     args: ["-A", "/home/onyxia/work"]

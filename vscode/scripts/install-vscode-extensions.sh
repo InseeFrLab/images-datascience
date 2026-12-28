@@ -84,6 +84,15 @@ if command -v R &> /dev/null; then
     for extension in "${r_extensions[@]}"; do
         install_extension $extension
     done
+    # Make the Air CLI bundled with its extension available outside of VSCode's terminals.
+    # The path is resolved at runtime, as it contains the version of the extension, which can be updated
+    cat > /usr/local/bin/air <<EOF
+#!/bin/bash
+AIR_BIN=\$(ls -d ${HOME}/.local/share/code-server/extensions/posit.air-vscode-*/bundled/bin/air | sort -V | tail -n 1)
+exec "\${AIR_BIN}" "\$@"
+EOF
+    chmod 0755 /usr/local/bin/air
+    air --version
     R -e "install.packages(c('remotes', 'languageserver', 'rmarkdown', 'jgd'))"
     R -e "install.packages('sess', repos = c('https://reditorsupport.r-universe.dev', getOption('repos')))"
     R -e "install.packages('vscDebugger', repos = c('https://manuelhentschel.r-universe.dev', getOption('repos')))"
