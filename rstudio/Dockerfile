@@ -18,6 +18,8 @@ COPY --chmod=0755 scripts/ /opt/
 # Install Rstudio using rocker's install scripts
 RUN /rocker_scripts/install_rstudio.sh && \
     /rocker_scripts/install_pandoc.sh && \
+    # Install the Air formatter for R
+    /opt/install-air.sh && \
     /opt/configure-rstudio.sh && \
     # Install opencode
     /opt/install-opencode.sh && \

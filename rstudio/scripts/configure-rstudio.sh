@@ -12,3 +12,9 @@ echo "session-default-new-project-dir=${WORKSPACE_DIR}" >> ${RSTUDIO_SYSTEM_CONF
 RSTUDIO_USER_CONF_DIR="$(dirname $RSTUDIO_USER_CONF_FILE)"
 mkdir -p $RSTUDIO_USER_CONF_DIR
 echo '{}' > $RSTUDIO_USER_CONF_FILE
+
+# Use Air when the user reformats code (https://posit-dev.github.io/air/editor-rstudio.html)
+# These are system-wide defaults, which users can override in Tools > Global Options.
+# Reformatting on save is deliberately left disabled.
+jq -n '{"code_formatter": "external", "code_formatter_external_command": "/usr/local/bin/air format"}' \
+    > /etc/rstudio/rstudio-prefs.json

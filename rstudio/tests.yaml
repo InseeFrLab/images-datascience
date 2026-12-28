@@ -41,6 +41,17 @@ commandTests:
     command: "which"
     args: ["opencode"]
     expectedOutput: ["/usr/local/bin/opencode"]
+  - name: "Does the binary exists?"
+    command: "which"
+    args: ["air"]
+    expectedOutput: ["/usr/local/bin/air"]
+  - name: "air runs"
+    command: "air"
+    args: ["--version"]
+  - name: "RStudio uses air to reformat code, but not on save"
+    command: "jq"
+    args: ["-c", "[.code_formatter, .code_formatter_external_command, .reformat_on_save]", "/etc/rstudio/rstudio-prefs.json"]
+    expectedOutput: ['\["external","/usr/local/bin/air format",null\]']
   - name: "RStudio Server and pandoc run"
     command: "bash"
     args: ["-c", "rstudio-server version && pandoc --version"]
